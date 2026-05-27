@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false">651968682662-fd8tggfj1gtll0gqe507c4e0kssd53hr.apps.googleusercontent.com</string>
+    <string name="firebase_database_url" translatable="false">https://final-806dd-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="gcm_defaultSenderId" translatable="false">651968682662</string>
+    <string name="google_api_key" translatable="false">AIzaSyBwI0j8vrGIiUTFmeOAWIpIIfm_GSLlvcg</string>
+    <string name="google_app_id" translatable="false">1:651968682662:android:f47c4c2c520c3073f1f267</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBwI0j8vrGIiUTFmeOAWIpIIfm_GSLlvcg</string>
+    <string name="google_storage_bucket" translatable="false">final-806dd.firebasestorage.app</string>
+    <string name="project_id" translatable="false">final-806dd</string>
+</resources>
