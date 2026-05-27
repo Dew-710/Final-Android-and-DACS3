@@ -1,18 +1,21 @@
 package com.example.finaltest;
 
-import com.example.finaltest.di.AppModule;
+import com.example.finaltest.di.DatabaseModule;
+import com.example.finaltest.di.FirebaseModule;
 import com.example.finaltest.di.RepositoryModule;
-import com.example.finaltest.ui.auth.LoginViewModel_HiltModules;
-import com.example.finaltest.ui.reservation.ReservationViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.AdminViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.AnalyticsViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.FoodViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.KitchenViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.MenuViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.NotificationViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.OrderViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.ProfileViewModel_HiltModules;
-import com.example.finaltest.ui.viewmodel.StaffViewModel_HiltModules;
+import com.example.finaltest.presentation.auth.AuthViewModel_HiltModules;
+import com.example.finaltest.presentation.management.MenuViewModel_HiltModules;
+import com.example.finaltest.presentation.management.RestaurantViewModel_HiltModules;
+import com.example.finaltest.presentation.management.StaffViewModel_HiltModules;
+import com.example.finaltest.presentation.management.TableViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.AiAssistantViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.InventoryViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.IotViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.KitchenBoardViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.NotificationViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.OrderViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.PaymentViewModel_HiltModules;
+import com.example.finaltest.presentation.operations.ReportViewModel_HiltModules;
 import dagger.Binds;
 import dagger.Component;
 import dagger.Module;
@@ -43,7 +46,7 @@ import dagger.hilt.android.internal.managers.FragmentComponentManager;
 import dagger.hilt.android.internal.managers.HiltWrapper_ActivityRetainedComponentManager_ActivityRetainedComponentBuilderEntryPoint;
 import dagger.hilt.android.internal.managers.HiltWrapper_ActivityRetainedComponentManager_ActivityRetainedLifecycleEntryPoint;
 import dagger.hilt.android.internal.managers.HiltWrapper_ActivityRetainedComponentManager_LifecycleModule;
-import dagger.hilt.android.internal.managers.HiltWrapper_ActivitySavedStateHandleModule;
+import dagger.hilt.android.internal.managers.HiltWrapper_SavedStateHandleModule;
 import dagger.hilt.android.internal.managers.ServiceComponentManager;
 import dagger.hilt.android.internal.managers.ViewComponentManager;
 import dagger.hilt.android.internal.modules.ApplicationContextModule;
@@ -137,8 +140,9 @@ public final class RestaurantApplication_HiltComponents {
 
   @Component(
       modules = {
-          AppModule.class,
           ApplicationContextModule.class,
+          DatabaseModule.class,
+          FirebaseModule.class,
           HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule.class,
           RepositoryModule.class,
           ActivityRetainedCBuilderModule.class,
@@ -146,7 +150,6 @@ public final class RestaurantApplication_HiltComponents {
       }
   )
   @Singleton
-  @jakarta.inject.Singleton
   public abstract static class SingletonC implements RestaurantApplication_GeneratedInjector,
       FragmentGetContextFix.FragmentGetContextFixEntryPoint,
       HiltWrapper_ActivityRetainedComponentManager_ActivityRetainedComponentBuilderEntryPoint,
@@ -166,21 +169,23 @@ public final class RestaurantApplication_HiltComponents {
 
   @Subcomponent(
       modules = {
-          AdminViewModel_HiltModules.KeyModule.class,
-          AnalyticsViewModel_HiltModules.KeyModule.class,
-          FoodViewModel_HiltModules.KeyModule.class,
+          AiAssistantViewModel_HiltModules.KeyModule.class,
+          AuthViewModel_HiltModules.KeyModule.class,
           HiltWrapper_ActivityRetainedComponentManager_LifecycleModule.class,
-          HiltWrapper_ActivitySavedStateHandleModule.class,
-          KitchenViewModel_HiltModules.KeyModule.class,
-          LoginViewModel_HiltModules.KeyModule.class,
+          HiltWrapper_SavedStateHandleModule.class,
+          InventoryViewModel_HiltModules.KeyModule.class,
+          IotViewModel_HiltModules.KeyModule.class,
+          KitchenBoardViewModel_HiltModules.KeyModule.class,
           MenuViewModel_HiltModules.KeyModule.class,
           NotificationViewModel_HiltModules.KeyModule.class,
           OrderViewModel_HiltModules.KeyModule.class,
-          ProfileViewModel_HiltModules.KeyModule.class,
-          ReservationViewModel_HiltModules.KeyModule.class,
+          PaymentViewModel_HiltModules.KeyModule.class,
+          ReportViewModel_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class,
-          StaffViewModel_HiltModules.KeyModule.class
+          RestaurantViewModel_HiltModules.KeyModule.class,
+          StaffViewModel_HiltModules.KeyModule.class,
+          TableViewModel_HiltModules.KeyModule.class
       }
   )
   @ActivityRetainedScoped
@@ -216,18 +221,20 @@ public final class RestaurantApplication_HiltComponents {
 
   @Subcomponent(
       modules = {
-          AdminViewModel_HiltModules.BindsModule.class,
-          AnalyticsViewModel_HiltModules.BindsModule.class,
-          FoodViewModel_HiltModules.BindsModule.class,
+          AiAssistantViewModel_HiltModules.BindsModule.class,
+          AuthViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
-          KitchenViewModel_HiltModules.BindsModule.class,
-          LoginViewModel_HiltModules.BindsModule.class,
+          InventoryViewModel_HiltModules.BindsModule.class,
+          IotViewModel_HiltModules.BindsModule.class,
+          KitchenBoardViewModel_HiltModules.BindsModule.class,
           MenuViewModel_HiltModules.BindsModule.class,
           NotificationViewModel_HiltModules.BindsModule.class,
           OrderViewModel_HiltModules.BindsModule.class,
-          ProfileViewModel_HiltModules.BindsModule.class,
-          ReservationViewModel_HiltModules.BindsModule.class,
-          StaffViewModel_HiltModules.BindsModule.class
+          PaymentViewModel_HiltModules.BindsModule.class,
+          ReportViewModel_HiltModules.BindsModule.class,
+          RestaurantViewModel_HiltModules.BindsModule.class,
+          StaffViewModel_HiltModules.BindsModule.class,
+          TableViewModel_HiltModules.BindsModule.class
       }
   )
   @ViewModelScoped

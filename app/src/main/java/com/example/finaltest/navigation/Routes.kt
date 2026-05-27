@@ -1,0 +1,28 @@
+package com.example.finaltest.navigation
+
+object Routes {
+    const val SPLASH = "splash"
+    const val LOGIN = "login"
+    const val REGISTER = "register"
+    const val FORGOT_PASSWORD = "forgot_password"
+    const val MANAGER_HOME = "manager_home"
+    const val WAITER_HOME = "waiter_home"
+    const val KITCHEN_HOME = "kitchen_home"
+    const val CASHIER_HOME = "cashier_home"
+    const val CUSTOMER_HOME = "customer_home"
+    const val ADMIN_HOME = "admin_home"
+    const val STAFF = "staff"
+    const val RESTAURANT = "restaurant"
+    const val MENU = "menu"
+    const val TABLES = "tables"
+    const val ORDERS = "orders"
+    const val KITCHEN_BOARD = "kitchen_board"
+    const val PAYMENTS = "payments"
+    const val INVENTORY = "inventory"
+    const val NOTIFICATIONS = "notifications"
+    const val REPORTS = "reports"
+    const val AI = "ai"
+    const val IOT = "iot"
+    const val SETTINGS = "settings"
+    const val ESP32_PREVIEW = "esp32_preview"
+}

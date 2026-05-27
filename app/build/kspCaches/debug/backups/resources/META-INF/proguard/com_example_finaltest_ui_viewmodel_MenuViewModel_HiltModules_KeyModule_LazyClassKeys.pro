@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.example.finaltest.ui.viewmodel.MenuViewModel

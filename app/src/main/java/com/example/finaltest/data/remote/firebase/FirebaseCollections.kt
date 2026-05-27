@@ -1,0 +1,27 @@
+package com.example.finaltest.data.remote.firebase
+
+object FirebaseCollections {
+    const val USERS = "users"
+    const val RESTAURANTS = "restaurants"
+    const val ROLES = "roles"
+    const val PERMISSIONS = "permissions"
+    const val STAFF = "staff"
+    const val MENUS = "menus"
+    const val CATEGORIES = "categories"
+    const val TABLES = "tables"
+    const val ORDERS = "orders"
+    const val ORDER_ITEMS = "order_items"
+    const val RESERVATIONS = "reservations"
+    const val PAYMENTS = "payments"
+    const val INVENTORY = "inventory"
+    const val INGREDIENTS = "ingredients"
+    const val SUPPLIERS = "suppliers"
+    const val PROMOTIONS = "promotions"
+    const val FEEDBACKS = "feedbacks"
+    const val NOTIFICATIONS = "notifications"
+    const val REPORTS = "reports"
+    const val AUDIT_LOGS = "audit_logs"
+    const val AI_CHATS = "ai_chats"
+    const val IOT_DEVICES = "iot_devices"
+    const val ESP32_SESSIONS = "esp32_sessions"
+}

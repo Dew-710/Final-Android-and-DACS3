@@ -1,136 +1,187 @@
-﻿# Final Android and DACS3
+# Restaurant Management Android
 
-Ung dung Android quan ly nha hang, ho tro cac luong chinh nhu dang nhap, xem thuc don, dat mon, dat ban, quan ly don hang, bep, nhan su, thong bao va thong ke doanh thu.
+Android Kotlin + Jetpack Compose + Firebase restaurant management project.
 
-> Luu y: trang thai repo hien tai dang chua nhieu file build sinh ra tu dong trong `app/build`, nhung thieu cac file source/cau hinh goc nhu `build.gradle`, `settings.gradle`, `AndroidManifest.xml` trong `app/src/main` va source Kotlin/Java. README nay mo ta du an dua tren metadata build con lai. Can khoi phuc source goc truoc khi build/chay day du.
+## Stack
 
-## Tinh nang chinh
-
-- Dang nhap, dang ky, dang xuat va dang nhap Google.
-- Quan ly thuc don, tim kiem mon an va du lieu mon an.
-- Tao don hang, xem lich su don hang, cap nhat hoac huy don.
-- Dat ban, xem danh sach dat ban va huy dat ban.
-- Quan ly khu vuc bep, nhan vien, ho so nguoi dung va voucher.
-- Thong bao qua Firebase Cloud Messaging.
-- Bao cao doanh thu va thong ke mon ban chay.
-- Tich hop luu tru hinh anh/du lieu qua Firebase Storage, Firestore va Realtime Database.
-
-## Cong nghe su dung
-
-- Android native
-- Kotlin/Java
-- Jetpack Compose
-- Material 3
+- Kotlin, Jetpack Compose, Material 3
+- MVVM + Clean Architecture
+- Hilt Dependency Injection
+- Firebase Auth, Firestore, Storage, FCM, Functions
+- Room offline pending order queue
+- DataStore-ready dependency for local settings/session
 - Navigation Compose
-- Hilt / Dagger
-- Firebase Authentication
-- Firebase Firestore
-- Firebase Realtime Database
-- Firebase Cloud Messaging
-- Firebase Storage
-- Firebase Functions
-- Coil
 
-## Cau truc du an du kien
+## Phase Status
 
-```text
-app/
-  src/main/
-    AndroidManifest.xml
-    java/com/example/finaltest/
-      data/
-      di/
-      domain/
-      ui/
-README.md
-```
+- DONE PHASE 1: Project setup
+- DONE PHASE 2: Core layer
+- DONE PHASE 3: Firebase base
+- DONE PHASE 4: Auth module
+- DONE PHASE 5: User and role module
+- DONE PHASE 6: Restaurant module
+- DONE PHASE 7: Menu module
+- DONE PHASE 8: Table module
+- DONE PHASE 9: Order module with offline queue
+- DONE PHASE 10: Kitchen module
+- DONE PHASE 11: Payment module with VietQR mock
+- DONE PHASE 12: Inventory module
+- DONE PHASE 13: Notification module
+- DONE PHASE 14: Report module
+- DONE PHASE 15: AI Assistant mock module
+- DONE PHASE 16: IoT ESP32 module
+- DONE PHASE 17: Role-specific UI vibes
+- DONE PHASE 18: Firebase Security Rules
+- DONE PHASE 19: Cloud Functions
+- DONE PHASE 20: Final integration and demo seed structure
 
-Cac package duoc suy ra tu output build:
+## Build
 
-- `data/repository`: repository cho auth, menu, order, notification, analytics, food, branch, voucher.
-- `data/service`: service cho Firebase, seed du lieu va thong bao.
-- `di`: module dependency injection.
-- `domain/usecase`: use case cho auth, menu, order, reservation va analytics.
-- `ui/auth`, `ui/reservation`, `ui/viewmodel`: ViewModel va man hinh chuc nang.
-
-## Yeu cau moi truong
-
-- Android Studio ban moi.
-- JDK tuong thich voi Android Gradle Plugin cua du an.
-- Android SDK voi `minSdk 24`, `targetSdk 36`.
-- Thiet bi that hoac emulator.
-- Firebase project da cau hinh.
-
-## Cai dat va chay du an
-
-1. Clone repository:
-
-```bash
-git clone <repository-url>
-cd Final-Android-and-DACS3
-```
-
-2. Mo project bang Android Studio.
-
-3. Khoi phuc/kiem tra cac file cau hinh Gradle neu chua co:
-
-```text
-settings.gradle hoac settings.gradle.kts
-build.gradle hoac build.gradle.kts
-app/build.gradle hoac app/build.gradle.kts
-```
-
-4. Them file Firebase config:
-
-```text
-app/google-services.json
-```
-
-5. Sync Gradle trong Android Studio.
-
-6. Chay app tren emulator hoac thiet bi that.
-
-Neu co Gradle wrapper, co the build debug bang:
-
-```bash
-./gradlew assembleDebug
-```
-
-Tren Windows:
+PowerShell:
 
 ```powershell
-.\gradlew.bat assembleDebug
+$env:JAVA_HOME='C:\Program Files\Android\Android Studio\jbr'
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+.\gradlew.bat :app:assembleDebug
 ```
 
-## Quyen Android
+APK:
 
-Ung dung su dung mot so quyen:
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-- `INTERNET`
-- `ACCESS_NETWORK_STATE`
-- `POST_NOTIFICATIONS`
-- `READ_EXTERNAL_STORAGE` cho Android cu
-- `READ_MEDIA_IMAGES`
+## Firebase Setup
 
-## Firebase
-
-Ung dung co tich hop nhieu dich vu Firebase:
-
-- Authentication cho dang nhap tai khoan va Google Sign-In.
-- Firestore/Realtime Database cho du lieu nghiep vu.
-- Storage cho hinh anh.
-- Cloud Messaging cho thong bao.
-- Functions cho tac vu backend neu co.
-
-Truoc khi chay, can bao dam package name trong Firebase khop voi:
+1. Create Firebase project.
+2. Add Android app with package:
 
 ```text
 com.example.finaltest
 ```
 
-## Ghi chu cho phat trien
+3. Replace:
 
-- Khong nen commit thu muc `app/build` va `.gradle` vi day la output/cache sinh tu dong.
-- Nen them hoac cap nhat `.gitignore` de loai cac file build, cache va file local.
-- Khong commit `local.properties` vi file nay thuong chua duong dan SDK tren may ca nhan.
-- Khi source goc duoc khoi phuc, nen bo sung huong dan build cu the theo dung version Gradle/AGP/Kotlin cua project.
+```text
+app/google-services.json
+```
+
+with the real file from Firebase Console.
+
+4. Enable Firebase products:
+
+- Authentication: Email/Password
+- Cloud Firestore
+- Firebase Storage
+- Cloud Messaging
+- Cloud Functions
+- Analytics
+- Crashlytics
+
+5. Deploy rules:
+
+```bash
+firebase deploy --only firestore:rules,storage
+```
+
+6. Deploy functions:
+
+```bash
+cd functions
+npm install
+npm run build
+cd ..
+firebase deploy --only functions
+```
+
+## Demo Accounts
+
+Create these users manually in Firebase Auth with password `12345678`, then seed matching Firestore documents via `DemoSeeder.seed()` or by importing equivalent data:
+
+- `admin@demo.com`
+- `manager@demo.com`
+- `waiter@demo.com`
+- `cashier@demo.com`
+- `kitchen@demo.com`
+- `customer@demo.com`
+
+Demo restaurant id:
+
+```text
+demo_restaurant
+```
+
+## Seed Firestore Demo Database
+
+The backend includes a callable Cloud Function:
+
+```text
+seedDemoDatabase
+```
+
+It writes demo documents for:
+
+```text
+users, staff, roles, permissions, restaurants, categories, menus,
+tables, orders, order_items, payments, suppliers, ingredients,
+inventory, notifications, reports, feedbacks, promotions,
+ai_chats, iot_devices, esp32_sessions
+```
+
+Build functions:
+
+```bash
+cd functions
+npm install
+npm run build
+```
+
+Run with Firebase Emulator:
+
+```bash
+firebase emulators:start --only functions,firestore,auth,storage
+```
+
+Call the function from an app/client with:
+
+```json
+{
+  "confirm": "SEED_DEMO_DATABASE"
+}
+```
+
+Production safety:
+
+- In emulator, the function allows seeding with the confirmation string.
+- In production, the caller must be authenticated with custom claim:
+
+```json
+{
+  "admin": true
+}
+```
+
+Function response:
+
+```json
+{
+  "success": true,
+  "restaurantId": "demo_restaurant",
+  "documentsWritten": 40
+}
+```
+
+## Common Issues
+
+- `JAVA_HOME is not set`: use the PowerShell setup above.
+- Firebase auth works but profile not found: create matching `users/{uid}` document.
+- Firestore permission denied: verify staff document id pattern is `{uid}_{restaurantId}`.
+- Payment editing denied: rules block updates after `COMPLETED`.
+- ESP32 direct Firestore access is not supported; use the Functions/WebSocket gateway model.
+
+## Main Project Paths
+
+- Android app: `app/src/main/java/com/example/finaltest`
+- Firestore rules: `firestore.rules`
+- Storage rules: `storage.rules`
+- Cloud Functions: `functions/src/index.ts`

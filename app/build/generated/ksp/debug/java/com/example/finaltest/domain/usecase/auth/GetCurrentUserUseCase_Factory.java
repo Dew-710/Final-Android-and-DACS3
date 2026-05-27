@@ -1,12 +1,12 @@
 package com.example.finaltest.domain.usecase.auth;
 
-import com.example.finaltest.data.repository.AuthRepository;
+import com.example.finaltest.domain.repository.AuthRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
-import dagger.internal.Provider;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
+import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -20,27 +20,25 @@ import javax.annotation.processing.Generated;
     "rawtypes",
     "KotlinInternal",
     "KotlinInternalInJava",
-    "cast",
-    "deprecation",
-    "nullness:initialization.field.uninitialized"
+    "cast"
 })
 public final class GetCurrentUserUseCase_Factory implements Factory<GetCurrentUserUseCase> {
-  private final Provider<AuthRepository> repoProvider;
+  private final Provider<AuthRepository> repositoryProvider;
 
-  private GetCurrentUserUseCase_Factory(Provider<AuthRepository> repoProvider) {
-    this.repoProvider = repoProvider;
+  public GetCurrentUserUseCase_Factory(Provider<AuthRepository> repositoryProvider) {
+    this.repositoryProvider = repositoryProvider;
   }
 
   @Override
   public GetCurrentUserUseCase get() {
-    return newInstance(repoProvider.get());
+    return newInstance(repositoryProvider.get());
   }
 
-  public static GetCurrentUserUseCase_Factory create(Provider<AuthRepository> repoProvider) {
-    return new GetCurrentUserUseCase_Factory(repoProvider);
+  public static GetCurrentUserUseCase_Factory create(Provider<AuthRepository> repositoryProvider) {
+    return new GetCurrentUserUseCase_Factory(repositoryProvider);
   }
 
-  public static GetCurrentUserUseCase newInstance(AuthRepository repo) {
-    return new GetCurrentUserUseCase(repo);
+  public static GetCurrentUserUseCase newInstance(AuthRepository repository) {
+    return new GetCurrentUserUseCase(repository);
   }
 }

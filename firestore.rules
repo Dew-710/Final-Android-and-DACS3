@@ -1,0 +1,143 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function staffId(restaurantId) { return uid() + "_" + restaurantId; }
+    function isStaffOf(restaurantId) {
+      return signedIn() && exists(/databases/$(database)/documents/staff/$(staffId(restaurantId)));
+    }
+    function staffDoc(restaurantId) {
+      return get(/databases/$(database)/documents/staff/$(staffId(restaurantId))).data;
+    }
+    function role(restaurantId) { return staffDoc(restaurantId).role; }
+    function isManager(restaurantId) { return isAdmin() || (isStaffOf(restaurantId) && role(restaurantId) in ["MANAGER", "ADMIN"]); }
+    function isWaiter(restaurantId) { return isStaffOf(restaurantId) && role(restaurantId) == "WAITER"; }
+    function isCashier(restaurantId) { return isStaffOf(restaurantId) && role(restaurantId) == "CASHIER"; }
+    function isKitchen(restaurantId) { return isStaffOf(restaurantId) && role(restaurantId) == "KITCHEN_STAFF"; }
+    function sameRestaurant() { return resource.data.restaurantId == request.resource.data.restaurantId; }
+
+    match /users/{userId} {
+      allow create: if signedIn() && uid() == userId;
+      allow read, update: if isAdmin() || (signedIn() && uid() == userId);
+      allow delete: if isAdmin();
+    }
+
+    match /restaurants/{restaurantId} {
+      allow read: if isAdmin() || isStaffOf(restaurantId);
+      allow create: if signedIn();
+      allow update, delete: if isManager(restaurantId);
+    }
+
+    match /roles/{roleId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId);
+      allow write: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /staff/{staffDocId} {
+      allow read: if isAdmin() || uid() == resource.data.userId || isManager(resource.data.restaurantId);
+      allow create, update, delete: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /permissions/{permissionId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /menus/{menuId} {
+      allow read: if true;
+      allow create, update, delete: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /tables/{tableId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId);
+      allow create, update, delete: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /reservations/{reservationId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId) || resource.data.customerId == uid();
+      allow create: if signedIn() && request.resource.data.customerId == uid();
+      allow update: if isAdmin() || isStaffOf(resource.data.restaurantId) || resource.data.customerId == uid();
+      allow delete: if isAdmin() || isManager(resource.data.restaurantId);
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId) || resource.data.customerId == uid();
+      allow create: if signedIn() &&
+        (isStaffOf(request.resource.data.restaurantId) || request.resource.data.customerId == uid());
+      allow update: if isAdmin()
+        || isManager(resource.data.restaurantId)
+        || isWaiter(resource.data.restaurantId)
+        || isKitchen(resource.data.restaurantId)
+        || isCashier(resource.data.restaurantId);
+      allow delete: if isManager(resource.data.restaurantId);
+    }
+
+    match /order_items/{itemId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn();
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId) || resource.data.customerId == uid();
+      allow create: if isManager(request.resource.data.restaurantId) || isCashier(request.resource.data.restaurantId);
+      allow update: if resource.data.status != "COMPLETED" &&
+        (isManager(resource.data.restaurantId) || isCashier(resource.data.restaurantId));
+      allow delete: if false;
+    }
+
+    match /inventory/{inventoryId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId);
+      allow write: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /ingredients/{ingredientId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId);
+      allow write: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /suppliers/{supplierId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId);
+      allow write: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /reports/{reportId} {
+      allow read: if isAdmin() || isManager(resource.data.restaurantId);
+      allow write: if false;
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAdmin() || isManager(resource.data.restaurantId);
+      allow create, update, delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId) || resource.data.userId == uid();
+      allow create: if isAdmin() || isStaffOf(request.resource.data.restaurantId);
+      allow update: if isAdmin() || resource.data.userId == uid() || isManager(resource.data.restaurantId);
+      allow delete: if isManager(resource.data.restaurantId);
+    }
+
+    match /ai_chats/{chatId} {
+      allow read, create, update: if signedIn() && (request.resource.data.userId == uid() || resource.data.userId == uid() || isStaffOf(request.resource.data.restaurantId));
+      allow delete: if isManager(resource.data.restaurantId);
+    }
+
+    match /iot_devices/{deviceId} {
+      allow read: if isAdmin() || isStaffOf(resource.data.restaurantId);
+      allow create, update, delete: if isManager(request.resource.data.restaurantId);
+    }
+
+    match /esp32_sessions/{sessionId} {
+      allow read: if isAdmin() || isManager(resource.data.restaurantId);
+      allow write: if false;
+    }
+  }
+}

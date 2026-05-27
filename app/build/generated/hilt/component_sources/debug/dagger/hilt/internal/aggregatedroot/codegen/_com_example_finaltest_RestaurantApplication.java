@@ -13,10 +13,8 @@ import javax.annotation.processing.Generated;
     originatingRoot = "com.example.finaltest.RestaurantApplication",
     originatingRootPackage = "com.example.finaltest",
     rootAnnotation = HiltAndroidApp.class,
-    rootComponentPackage = "dagger.hilt.components",
     rootSimpleNames = "RestaurantApplication",
-    originatingRootSimpleNames = "RestaurantApplication",
-    rootComponentSimpleNames = "SingletonComponent"
+    originatingRootSimpleNames = "RestaurantApplication"
 )
 @Generated("dagger.hilt.processor.internal.root.AggregatedRootGenerator")
 public class _com_example_finaltest_RestaurantApplication {
